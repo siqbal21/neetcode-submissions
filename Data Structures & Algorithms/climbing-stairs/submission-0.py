@@ -1,0 +1,16 @@
+class Solution:
+    def climbStairs(self, n: int) -> int:
+
+        memo = {}
+        return self.helper(n, memo)
+
+    def helper(self, n: int, memo: dict) -> int:
+        if n == 1:
+            return 1
+        if n == 2:
+            return 2
+        if n in memo:
+            return memo[n]
+
+        memo[n] = self.helper(n-1, memo) + self.helper(n-2, memo)
+        return memo[n]
